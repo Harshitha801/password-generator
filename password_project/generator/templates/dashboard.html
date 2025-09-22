@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, {{ request.user.username }}</h2>
+    <p>You are now logged in!</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <label>Password Length:</label>
+      <input type="number" name="length" id="length" value="8" min="1" max="100"><br>
+
+      <label>Repetition:</label>
+      <select name="repeat" id="repeat">
+        <option value="1">No repetition</option>
+        <option value="2" selected>Allow repetition</option>
+      </select><br>
+
+      <button type="submit">Generate Password</button>
+    </form>
+
+    {% if password %}
+      <h3>Generated Password:</h3>
+      <p id="output">{{ password }}</p>
+      <button onclick="copyPassword()">Copy Password</button>
+    {% endif %}
+
+    <br><br>
+    <a href="{% url 'logout' %}">Logout</a>
+  </div>
+
+  <script>
+    function copyPassword() {
+      const password = document.getElementById("output").innerText;
+      if (!password) {
+        alert("No password generated!");
+        return;
+      }
+      navigator.clipboard.writeText(password).then(() => {
+        alert("Password copied to clipboard ✅");
+      });
+    }
+  </script>
+</body>
+</html>
